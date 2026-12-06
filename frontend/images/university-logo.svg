@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M60 8 C92 8, 108 24, 108 52 C108 86, 60 112, 60 112 C60 112, 12 86, 12 52 C12 24, 28 8, 60 8 Z" 
+        fill="url(#crestGrad)" stroke="#FFFFFF" stroke-width="3" />
+  <!-- Inner Shield Inset -->
+  <path d="M60 16 C86 16, 99 29, 99 53 C99 81, 60 102, 60 102 C60 102, 21 81, 21 53 C21 29, 34 16, 60 16 Z" 
+        fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Academic Cap / Book -->
+  <path d="M60 30 L85 42 L60 54 L35 42 Z" fill="#FFFFFF" />
+  <path d="M60 54 L80 44.5 L80 56 C80 62, 60 68, 60 68 C60 68, 40 62, 40 56 L40 44.5 Z" fill="#E2E8F0" />
+  <polygon points="85,42 88,58 83,58" fill="url(#goldGrad)" />
+  <!-- Ballot Box & Check Icon -->
+  <rect x="42" y="66" width="36" height="26" rx="4" fill="#FFFFFF" opacity="0.95" />
+  <rect x="48" y="63" width="24" height="4" rx="2" fill="url(#goldGrad)" />
+  <!-- Checkmark -->
+  <path d="M50 78 L57 85 L70 72" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Stars -->
+  <polygon points="30,55 32,60 37,60 33,63 35,68 30,65 25,68 27,63 23,60 28,60" fill="url(#goldGrad)" transform="scale(0.8) translate(5, 5)" />
+  <polygon points="90,55 92,60 97,60 93,63 95,68 90,65 85,68 87,63 83,60 88,60" fill="url(#goldGrad)" transform="scale(0.8) translate(28, 5)" />
+</svg>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy & Voter Data Confidentiality - UniVote">
+    <title>Privacy Policy | UniVote - Official Voting Portal</title>
+    
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        navy: {
+                            800: '#133154',
+                            900: '#0b223d',
+                            950: '#07172b'
+                        },
+                        brand: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        blue: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            300: '#78cfbd',
+                            400: '#3eb59e',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        indigo: {
+                            50: '#eef3f8',
+                            100: '#d8e3ef',
+                            200: '#b3c8df',
+                            300: '#82a3c7',
+                            400: '#4e7aad',
+                            500: '#274f80',
+                            600: '#133154',
+                            700: '#0b223d',
+                            800: '#07172b',
+                            900: '#05101e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body data-page="privacy" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <img src="images/univote-logo.png" alt="UniVote" class="h-10 w-auto object-contain shrink-0">
+                <div class="hidden sm:block border-l border-slate-200 pl-2.5">
+                    <span class="inline-block text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/60 font-bold uppercase">GOVERNANCE</span>
+                    <span class="block text-[11px] text-slate-500 font-medium">Privacy &amp; Data Ethics Policy</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Home</a>
+                <a href="about.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
+                <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Public Results</a>
+                <a href="privacy.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 transition">Privacy</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-3" id="navbarAuthActions"></div>
+
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+            <div class="flex flex-col gap-1">
+                <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Home</a>
+                <a href="results.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Public Results</a>
+                <a href="login.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Sign In</a>
+            </div>
+            <div id="mobileAuthActions" class="pt-3 border-t border-slate-100"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Constitutional Secrecy</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Privacy Policy &amp; Electoral Ethics</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Effective date: Academic Year 2026&ndash;2027 &bull; UniVote Election Commission</p>
+        </div>
+
+        <article class="designer-card rounded-3xl bg-white border border-slate-200 shadow-card p-6 sm:p-10 space-y-8 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <section class="space-y-3">
+                <h2 class="font-display text-lg font-bold text-slate-900">1. Guarantee of Secret Balloting</h2>
+                <p>
+                    UniVote is architected with strict decoupling between a student's voter identity and the candidate choices recorded on the ballot. When you cast your vote, the system records that you have participated (to enforce the one-person-one-vote rule) and issues you a SHA-256 cryptographic receipt hash. The actual selections are stored in the vote table without your voter ID, rendering retrospective ballot deanonymization impossible.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="font-display text-lg font-bold text-slate-900">2. Student Data Collection &amp; Verification</h2>
+                <p>
+                    We collect only the minimum necessary institutional attributes required for electoral accreditation:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                    <li>Official University Student ID / Roll Number (for enrollment cross-referencing).</li>
+                    <li>Full Legal Name (for verification against university rosters).</li>
+                    <li>Institutional Email Address (for authentication and security notices).</li>
+                    <li>Department Affiliation (for faculty and departmental contest eligibility).</li>
+                    <li>Securely encrypted password (passwords are never stored in plaintext).</li>
+                </ul>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="font-display text-lg font-bold text-slate-900">3. Essential Cookies &amp; Session Tokens</h2>
+                <p>
+                    This system uses strictly essential session tokens stored in secure browser storage to maintain your active login and verify ballot booth authorization. No third-party tracking scripts, advertising cookies, or behavioral beacons are present on this domain.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="font-display text-lg font-bold text-slate-900">4. Tamper-Evident Audit Trails</h2>
+                <p>
+                    All administrative operations, election status transitions, and ballot castings generate immutable audit records. These records capture timestamps, IP addresses (hashed), and actor IDs for transparency while ensuring that individual voter choices remain permanently sealed and unlinked.
+                </p>
+            </section>
+
+            <section class="space-y-3 pt-4 border-t border-slate-100">
+                <h2 class="font-display text-lg font-bold text-slate-900">5. Election Commission Inquiries</h2>
+                <p>
+                    For questions regarding your voter status, eligibility appeals, or system security audit requests, contact the Central Election Commission at <code class="font-mono text-blue-700 bg-blue-50 px-2 py-0.5 rounded">elections@univote.edu</code>.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-10 text-sm border-t border-navy-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="images/univote-logo.png" alt="UniVote Logo" class="h-9 w-auto object-contain rounded-lg bg-white/95 px-2 py-1">
+                </div>
+                <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+                    <a href="about.html" class="hover:text-slate-200 transition">About</a>
+                    <a href="privacy.html" class="text-white font-semibold transition">Privacy Policy</a>
+                    <a href="cookies.html" class="hover:text-slate-200 transition">Cookie Policy</a>
+                    <a href="terms.html" class="hover:text-slate-200 transition">Terms &amp; Conditions</a>
+                </div>
+            </div>
+            <div class="border-t border-navy-900 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <p>&copy; 2026 UniVote. All rights reserved.</p>
+                <p>Official Digital Electoral System &bull; Cryptographic Privacy Architecture</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+</body>
+</html>

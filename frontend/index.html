@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UniVote - Official University Online Voting System. Secure, verifiable, and cryptographic campus elections.">
+    <title>UniVote | Official University Online Voting System</title>
+    
+    <!-- Design System Stylesheet & Fonts -->
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        navy: {
+                            800: '#133154',
+                            900: '#0b223d',
+                            950: '#07172b'
+                        },
+                        brand: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        blue: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            300: '#78cfbd',
+                            400: '#3eb59e',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        indigo: {
+                            50: '#eef3f8',
+                            100: '#d8e3ef',
+                            200: '#b3c8df',
+                            300: '#82a3c7',
+                            400: '#4e7aad',
+                            500: '#274f80',
+                            600: '#133154',
+                            700: '#0b223d',
+                            800: '#07172b',
+                            900: '#05101e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body data-page="home" class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Primary Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <img src="images/univote-logo.png" alt="UniVote" class="h-10 w-auto object-contain shrink-0">
+                <div class="hidden sm:block border-l border-slate-200 pl-2.5">
+                    <span class="block font-display text-sm sm:text-base font-bold text-slate-900 tracking-tight">University Online Voting System</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+                <a href="index.html" data-nav-link="home" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 transition">Home</a>
+                <a href="about.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
+                <a href="#elections" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Ballots</a>
+                <a href="#instructions" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">How It Works</a>
+                <a href="results.html" data-nav-link="results" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Public Results</a>
+            </nav>
+
+            <!-- Desktop Auth Actions Slot -->
+            <div class="hidden md:flex items-center gap-2" id="navbarAuthActions">
+                <a href="login.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 border border-slate-300 hover:bg-slate-50 transition">Sign In</a>
+                <a href="register.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">Register</a>
+            </div>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200" aria-label="Toggle Mobile Menu">
+                <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+            <div class="flex flex-col gap-1">
+                <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-blue-700 bg-blue-50">Home</a>
+                <a href="#elections" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Ballots</a>
+                <a href="#instructions" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">How It Works</a>
+                <a href="#security" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Security &amp; Integrity</a>
+                <a href="results.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Public Results</a>
+            </div>
+            <div id="mobileAuthActions" class="pt-3 border-t border-slate-100"></div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Hero Section: Institutional Authority & Precision Layout -->
+        <section class="relative bg-white border-b border-slate-200 py-12 lg:py-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Column: Civic Democracy Copy -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+                        <i class="fa-solid fa-building-columns text-slate-700" aria-hidden="true"></i>
+                        <span>Official University Governance &bull; Academic Year 2026&ndash;2027</span>
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                        Verified, Transparent &amp; Cryptographic University Elections
+                    </h1>
+
+                    <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">
+                        An official university digital voting platform built for verified student voters, featuring strict voter privacy, duplicate-vote prevention, and tamper-evident ballot receipts.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a id="heroPrimaryCta" href="login.html" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+                            <i class="fa-solid fa-check-to-slot" aria-hidden="true"></i>
+                            <span>Sign In &amp; Cast Ballot</span>
+                        </a>
+                        <a id="heroSecondaryCta" href="register.html" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-id-card text-slate-600" aria-hidden="true"></i>
+                            <span>Register Student ID</span>
+                        </a>
+                        <a href="results.html" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-blue-700 hover:bg-blue-50 font-semibold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                            <span>Public Results</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Signals Bar -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100 max-w-xl text-xs text-slate-600">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-slate-700" aria-hidden="true"></i>
+                            <span>Verified Receipts</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield text-slate-700" aria-hidden="true"></i>
+                            <span>100% Secret Ballot</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-slate-700" aria-hidden="true"></i>
+                            <span>Single-Vote Protected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Institutional Trust Card & Illustration -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="designer-card rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-card bg-white relative overflow-hidden">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <img src="images/univote-logo.png" alt="UniVote" class="h-10 w-auto object-contain">
+                                <div>
+                                    <h2 class="font-display font-extrabold text-sm text-slate-900">Election Commission</h2>
+                                    <span class="text-xs text-slate-500">Official Campus Ballot Booth</span>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="status-pulse-dot"></span>
+                                <span>POLLS ACTIVE</span>
+                            </span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-slate-500 font-medium block">Active Contest</span>
+                                    <strong class="text-sm font-bold text-slate-900">Annual Student Council &amp; Faculty Reps</strong>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">2026</span>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+                                <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                    <span>Voter Turnout Rate</span>
+                                    <span class="font-mono text-blue-700 font-bold">Live Tracking</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width: 78%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-slate-400">
+                                    <span>One Student, One Ballot</span>
+                                    <span>Strict Duplicate Prevention</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-700 flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-blue-700 text-base shrink-0" aria-hidden="true"></i>
+                                <span>Tamper-evident logs record participation timestamp without revealing candidate choice.</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>University Election Portal</span>
+                            <span class="text-slate-500">Encrypted Ballot System</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-Time Institutional Metrics Strip -->
+        <section class="bg-slate-100/70 border-b border-slate-200 py-8" aria-label="Live System Metrics">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="designer-card rounded-2xl p-5 border border-slate-200 bg-white flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <span id="statRegisteredVoters" class="block font-display text-2xl font-extrabold text-slate-900 tabular-nums">â€”</span>
+                        <span class="text-xs font-semibold text-slate-500">Registered Students</span>
+                    </div>
+                </div>
+
+                <div class="designer-card rounded-2xl p-5 border border-slate-200 bg-white flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <span id="statVerifiedVoters" class="block font-display text-2xl font-extrabold text-slate-900 tabular-nums">â€”</span>
+                        <span class="text-xs font-semibold text-slate-500">Verified Voters</span>
+                    </div>
+                </div>
+
+                <div class="designer-card rounded-2xl p-5 border border-slate-200 bg-white flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-check-to-slot"></i>
+                    </div>
+                    <div>
+                        <span id="statBallotsCast" class="block font-display text-2xl font-extrabold text-slate-900 tabular-nums">â€”</span>
+                        <span class="text-xs font-semibold text-slate-500">Ballots Cast</span>
+                    </div>
+                </div>
+
+                <div class="designer-card rounded-2xl p-5 border border-slate-200 bg-white flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <span id="statActiveElections" class="block font-display text-2xl font-extrabold text-slate-900 tabular-nums">â€”</span>
+                        <span class="text-xs font-semibold text-slate-500">Active Polls</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active & Upcoming Campus Elections -->
+        <section id="elections" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>Official Campus Ballots</span>
+                        </div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Active &amp; Scheduled Elections</h2>
+                    </div>
+                    <a href="results.html" class="text-sm font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1.5 transition">
+                        <span>View Published Results</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Elections Card Grid -->
+                <div id="homeElectionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full designer-card rounded-2xl p-12 text-center text-slate-500 text-sm">
+                        <i class="fa-solid fa-spinner fa-spin text-2xl text-blue-600 mb-3 block"></i>
+                        <span>Loading active and upcoming elections...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step-by-Step Voting Workflow -->
+        <section id="instructions" class="py-16 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Voter Participation Guide</span>
+                    <h2 class="font-display text-3xl font-extrabold text-slate-900 mt-1">How Digital Voting Works</h2>
+                    <p class="text-sm text-slate-600 mt-2">Four rigorous steps ensure every student casts exactly one verified, secret ballot.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article class="designer-card designer-card-hover rounded-2xl p-6 relative">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-display font-extrabold text-base flex items-center justify-center mb-4">1</div>
+                        <h3 class="font-display font-bold text-base text-slate-900 mb-2">Register Student ID</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Sign up with your official University ID, institutional email, and department credentials with strong password protection.</p>
+                    </article>
+
+                    <article class="designer-card designer-card-hover rounded-2xl p-6 relative">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-display font-extrabold text-base flex items-center justify-center mb-4">2</div>
+                        <h3 class="font-display font-bold text-base text-slate-900 mb-2">Commission Verification</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">The Election Commission verifies enrollment against university records before unlocking voting booth authorization.</p>
+                    </article>
+
+                    <article class="designer-card designer-card-hover rounded-2xl p-6 relative">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-display font-extrabold text-base flex items-center justify-center mb-4">3</div>
+                        <h3 class="font-display font-bold text-base text-slate-900 mb-2">Review Manifestos</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Inspect candidate photos, agendas, campaign slogans, and formal manifestos across all ballot positions before choosing.</p>
+                    </article>
+
+                    <article class="designer-card designer-card-hover rounded-2xl p-6 relative">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-display font-extrabold text-base flex items-center justify-center mb-4">4</div>
+                        <h3 class="font-display font-bold text-base text-slate-900 mb-2">Seal &amp; Verify Receipt</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Submit your atomically secured ballot and receive a tamper-proof SHA-256 cryptographic receipt hash confirming your vote.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Audit Architecture Section -->
+        <section id="security" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Cryptographic Integrity</span>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Engineered for Verifiable Electoral Trust</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Traditional voting systems suffer from manual tally errors and opaque procedures. UniVote enforces strict single-vote rules, verified student access, and independent audit trails.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+                                <i class="fa-solid fa-fingerprint text-slate-700 text-lg mt-0.5" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900">Duplicate-Vote Prevention</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Strict system safeguards guarantee that no student can submit more than one ballot in any given election.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+                                <i class="fa-solid fa-lock text-slate-700 text-lg mt-0.5" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900">Ballot Secrecy Isolation</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Participation is recorded separately from your candidate choices, preserving complete ballot secrecy.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+                                <i class="fa-solid fa-file-shield text-slate-700 text-lg mt-0.5" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900">Tamper-Evident Receipt</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Every cast ballot issues a unique verification receipt so you can confirm your vote was recorded.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center">
+                                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-slate-900">Electoral Audit Standards</h3>
+                                        <p class="text-xs text-slate-500">Automated Verification Protocol</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 uppercase">Verified</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs text-slate-600">
+                                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                    <span class="font-semibold text-slate-800">1. Verified Student Access</span>
+                                    <span class="text-slate-500">University ID Check</span>
+                                </div>
+                                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                    <span class="font-semibold text-slate-800">2. One Vote Per Student</span>
+                                    <span class="text-slate-500">Strict Enforcement</span>
+                                </div>
+                                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                    <span class="font-semibold text-slate-800">3. Anonymous Ballot Storage</span>
+                                    <span class="text-slate-500">Identity Separated</span>
+                                </div>
+                                <div class="flex items-center justify-between py-2">
+                                    <span class="font-semibold text-slate-800">4. Immutable Receipt</span>
+                                    <span class="text-slate-500">Instant Confirmation</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                                <span>Constitutional Ballot Secrecy</span>
+                                <span>Protected Session</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-12 text-sm border-t border-navy-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <img src="images/univote-logo.png" alt="UniVote Logo" class="h-10 w-auto object-contain rounded-lg bg-white/95 px-2 py-1">
+                    </div>
+                    <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+                        UniVote &bull; Official University Digital Election System. Engineered for transparent campus governance, secret balloting, and cryptographic verification.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 text-xs">
+                    <strong class="text-white uppercase tracking-wider block font-semibold mb-1">Electoral Portals</strong>
+                    <ul class="space-y-1.5">
+                        <li><a href="login.html" class="hover:text-white transition">Student Voter Login</a></li>
+                        <li><a href="register.html" class="hover:text-white transition">Voter ID Registration</a></li>
+                        <li><a href="results.html" class="hover:text-white transition">Official Results Tally</a></li>
+                        <li><a href="admin.html" class="hover:text-white transition">Admin Commission Console</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-2 text-xs">
+                    <strong class="text-white uppercase tracking-wider block font-semibold mb-1">Compliance &amp; Governance</strong>
+                    <p class="text-slate-400 leading-relaxed">
+                        Governed by the University Election Commission guidelines. All votes are immutable once cast. To report irregularities, contact the Chief Election Officer.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-3 text-xs">
+                        <a href="about.html" class="text-blue-400 hover:underline">About</a>
+                        <span>&bull;</span>
+                        <a href="privacy.html" class="text-blue-400 hover:underline">Privacy Policy</a>
+                        <span>&bull;</span>
+                        <a href="cookies.html" class="text-blue-400 hover:underline">Cookie Policy</a>
+                        <span>&bull;</span>
+                        <a href="terms.html" class="text-blue-400 hover:underline">Terms &amp; Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-navy-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 UniVote. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/voter.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.UniVoteAPI) return;
+            const token = window.UniVoteAPI.getToken();
+            const user = window.UniVoteAPI.getStoredUser();
+            if (token && user) {
+                const primary = document.getElementById('heroPrimaryCta');
+                const secondary = document.getElementById('heroSecondaryCta');
+                const isAdmin = user.role === 'admin';
+                if (primary) {
+                    primary.href = isAdmin ? 'admin.html' : 'dashboard.html';
+                    primary.innerHTML = `<i class="fa-solid ${isAdmin ? 'fa-shield-halved' : 'fa-check-to-slot'}" aria-hidden="true"></i><span>${isAdmin ? 'Open Admin Panel' : 'Go to Voter Dashboard'}</span>`;
+                }
+                if (secondary) {
+                    secondary.href = 'profile.html';
+                    secondary.innerHTML = '<i class="fa-regular fa-user text-slate-600" aria-hidden="true"></i><span>My Profile</span>';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

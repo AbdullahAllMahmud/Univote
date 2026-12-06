@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Voter Registration - UniVote">
+    <title>Register | UniVote</title>
+
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        navy: {
+                            800: '#133154',
+                            900: '#0b223d',
+                            950: '#07172b'
+                        },
+                        brand: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        blue: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            300: '#78cfbd',
+                            400: '#3eb59e',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        indigo: {
+                            50: '#eef3f8',
+                            100: '#d8e3ef',
+                            200: '#b3c8df',
+                            300: '#82a3c7',
+                            400: '#4e7aad',
+                            500: '#274f80',
+                            600: '#133154',
+                            700: '#0b223d',
+                            800: '#07172b',
+                            900: '#05101e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body data-page="register" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <img src="images/univote-logo.png" alt="UniVote" class="h-10 w-auto object-contain shrink-0">
+                <div class="hidden sm:block border-l border-slate-200 pl-2.5">
+                    <span class="block font-display text-sm sm:text-base font-bold text-slate-900 tracking-tight">University Online Voting System</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="about.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">About</a>
+                <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Public Results</a>
+                <a href="login.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Registration Container -->
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-4xl bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
+
+            <!-- Left Institutional Panel -->
+            <div class="md:col-span-5 bg-navy-900 text-white p-8 flex flex-col justify-between space-y-8">
+                <div class="space-y-5">
+                    <div class="inline-block bg-white rounded-lg px-3 py-1.5">
+                        <img src="images/univote-logo.png" alt="UniVote" class="h-9 w-auto object-contain">
+                    </div>
+                    <div class="space-y-2">
+                        <h1 class="font-display text-xl font-bold text-white leading-snug">Voter Registration</h1>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Register your official Student ID and institutional email. Accounts are verified against university enrollment records before voting opens.
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="space-y-3 text-xs text-slate-300 border-t border-navy-800 pt-6">
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-regular fa-id-card text-slate-400 w-4 text-center" aria-hidden="true"></i>
+                        <span>Enrollment Record Verification</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-slate-400 w-4 text-center" aria-hidden="true"></i>
+                        <span>Strong Password Protection</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-lock text-slate-400 w-4 text-center" aria-hidden="true"></i>
+                        <span>Private &amp; Confidential Voting</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="md:col-span-7 p-8 sm:p-10 space-y-5">
+                <div class="space-y-1">
+                    <h2 class="font-display text-xl font-bold text-slate-900">Create your voter account</h2>
+                    <p class="text-xs text-slate-500">Complete the form below with your university details.</p>
+                </div>
+
+                <!-- Alert Container -->
+                <div id="registerAlert" class="hidden"></div>
+
+                <!-- Registration Form -->
+                <form id="registerForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="studentIdInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Student ID</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-sm">
+                                    <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                                </span>
+                                <input id="studentIdInput" type="text" required placeholder="e.g. UNI-2026-045"
+                                       class="input-field w-full pl-10 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm uppercase focus:outline-none bg-white font-mono text-slate-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="departmentInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Department</label>
+                            <select id="departmentInput" required class="input-field w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none text-slate-800">
+                                <option value="">Select Department</option>
+                                <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                                <option value="Software Engineering">Software Engineering</option>
+                                <option value="Electrical & Electronic Engineering">Electrical &amp; Electronic Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                                <option value="Business Administration">Business Administration</option>
+                                <option value="Economics">Economics</option>
+                                <option value="English & Humanities">English &amp; Humanities</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="fullNameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Legal Name</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-sm">
+                                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                            </span>
+                            <input id="fullNameInput" type="text" required placeholder="Enter your full name"
+                                   class="input-field w-full pl-10 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none bg-white text-slate-900">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="emailInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Institutional Email</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-sm">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            </span>
+                            <input id="emailInput" type="email" required placeholder="student@univote.edu"
+                                   class="input-field w-full pl-10 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none bg-white text-slate-900">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="passwordInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-sm">
+                                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                </span>
+                                <input id="passwordInput" type="password" required minlength="8" autocomplete="new-password" aria-describedby="regPasswordError passwordRulesList" placeholder="Min. 8 characters"
+                                       class="input-field w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none bg-white text-slate-900">
+                                <button type="button" id="toggleRegPasswordBtn" class="absolute inset-y-0 right-0 px-3 text-slate-500 hover:text-slate-800 transition cursor-pointer" aria-label="Toggle password visibility" aria-pressed="false">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <p id="regPasswordError" class="hidden mt-1.5 text-xs font-medium text-rose-700" role="alert"></p>
+                        </div>
+                        <div>
+                            <label for="confirmPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Confirm Password</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-sm">
+                                    <i class="fa-solid fa-key" aria-hidden="true"></i>
+                                </span>
+                                <input id="confirmPasswordInput" type="password" required minlength="8" autocomplete="new-password" aria-describedby="regConfirmError" placeholder="Re-enter password"
+                                       class="input-field w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none bg-white text-slate-900">
+                                <button type="button" id="toggleConfirmPasswordBtn" class="absolute inset-y-0 right-0 px-3 text-slate-500 hover:text-slate-800 transition cursor-pointer" aria-label="Toggle confirm password visibility" aria-pressed="false">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <p id="regConfirmError" class="hidden mt-1.5 text-xs font-medium text-rose-700" role="alert"></p>
+                        </div>
+                    </div>
+
+                    <!-- Password Security Requirements -->
+                    <div id="passwordRulesList" class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                            <i class="fa-solid fa-shield-halved text-slate-500" aria-hidden="true"></i>
+                            <span>Password must include:</span>
+                        </div>
+                        <ul class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-500">
+                            <li id="reqLetter" class="flex items-center gap-1.5"><i class="fa-regular fa-circle text-slate-400 shrink-0" aria-hidden="true"></i><span>One letter (A-Z, a-z)</span></li>
+                            <li id="reqNumber" class="flex items-center gap-1.5"><i class="fa-regular fa-circle text-slate-400 shrink-0" aria-hidden="true"></i><span>One number (0-9)</span></li>
+                            <li id="reqSymbol" class="flex items-center gap-1.5"><i class="fa-regular fa-circle text-slate-400 shrink-0" aria-hidden="true"></i><span>One symbol (!@#$...)</span></li>
+                            <li id="reqLength" class="flex items-center gap-1.5"><i class="fa-regular fa-circle text-slate-400 shrink-0" aria-hidden="true"></i><span>Min. 8 characters</span></li>
+                        </ul>
+                    </div>
+
+                    <button id="registerSubmitBtn" type="submit"
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer">
+                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                        <span>Create Voter Account</span>
+                    </button>
+                </form>
+
+                <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>Already registered? <a href="login.html" class="font-semibold text-blue-700 hover:underline">Sign in to your account</a></span>
+                    <a href="terms.html" class="hover:text-slate-700 transition">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
+        <span>&copy; 2026 UniVote. All rights reserved.</span>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About UniVote - Official University Online Voting System">
+    <title>About | UniVote</title>
+
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        navy: {
+                            800: '#133154',
+                            900: '#0b223d',
+                            950: '#07172b'
+                        },
+                        brand: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        blue: {
+                            50: '#eefaf7',
+                            100: '#d5f2eb',
+                            200: '#ade4d7',
+                            300: '#78cfbd',
+                            400: '#3eb59e',
+                            500: '#149b80',
+                            600: '#0d7c66',
+                            700: '#096351',
+                            800: '#074d3f',
+                            900: '#063d32'
+                        },
+                        indigo: {
+                            50: '#eef3f8',
+                            100: '#d8e3ef',
+                            200: '#b3c8df',
+                            300: '#82a3c7',
+                            400: '#4e7aad',
+                            500: '#274f80',
+                            600: '#133154',
+                            700: '#0b223d',
+                            800: '#07172b',
+                            900: '#05101e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body data-page="about" class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <img src="images/univote-logo.png" alt="UniVote" class="h-10 w-auto object-contain shrink-0">
+                <div class="hidden sm:block border-l border-slate-200 pl-2.5">
+                    <span class="block font-display text-sm sm:text-base font-bold text-slate-900 tracking-tight">University Online Voting System</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Home</a>
+                <a href="about.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 transition">About</a>
+                <a href="results.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Public Results</a>
+                <a href="privacy.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">Privacy</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-2" id="navbarAuthActions"></div>
+
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+            <div class="flex flex-col gap-1">
+                <a href="index.html" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100">About</a>
+                <a href="results.html" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">Public Results</a>
+                <a href="privacy.html" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">Privacy</a>
+            </div>
+            <div id="mobileAuthActions" class="pt-3 border-t border-slate-100"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                <span>About UniVote</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Transparent Digital Governance for the University Community
+            </h1>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                UniVote is the official campus election platform built to deliver fair, accessible, and verifiable student elections. Every stage—from student ID verification to certified result publication—is governed by strict electoral integrity standards.
+            </p>
+        </div>
+
+        <!-- Core Pillars -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center">
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                </div>
+                <h2 class="font-display text-base font-bold text-slate-900">Verified Participation</h2>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Only enrolled students verified by the University Election Commission can access active ballots, ensuring one vote per eligible student.
+                </p>
+            </article>
+
+            <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </div>
+                <h2 class="font-display text-base font-bold text-slate-900">Secret Balloting</h2>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Voter identity is strictly separated from ballot selections. Your choices remain completely confidential during and after every election.
+                </p>
+            </article>
+
+            <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center">
+                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                </div>
+                <h2 class="font-display text-base font-bold text-slate-900">Certified Results</h2>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Every submitted ballot issues a personal verification receipt, and certified election tallies are published openly for the campus community.
+                </p>
+            </article>
+        </section>
+
+        <!-- Governance & Contact -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+            <h2 class="font-display text-lg font-bold text-slate-900">Election Commission Oversight</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                All elections hosted on UniVote are administered by the University Election Commission in accordance with official student governance charters. Voters can review our
+                <a href="privacy.html" class="font-semibold text-blue-700 hover:underline">Privacy Policy</a>,
+                <a href="cookies.html" class="font-semibold text-blue-700 hover:underline">Cookie Policy</a>, and
+                <a href="terms.html" class="font-semibold text-blue-700 hover:underline">Terms &amp; Conditions</a>
+                at any time.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+                <a id="aboutPrimaryCta" href="register.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                    <span>Register Student ID</span>
+                </a>
+                <a href="results.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold transition">
+                    <i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i>
+                    <span>View Public Results</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-10 text-sm border-t border-navy-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="images/univote-logo.png" alt="UniVote Logo" class="h-9 w-auto object-contain rounded-lg bg-white/95 px-2 py-1">
+                </div>
+                <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+                    <a href="about.html" class="text-white font-semibold transition">About</a>
+                    <a href="privacy.html" class="hover:text-slate-200 transition">Privacy Policy</a>
+                    <a href="cookies.html" class="hover:text-slate-200 transition">Cookie Policy</a>
+                    <a href="terms.html" class="hover:text-slate-200 transition">Terms &amp; Conditions</a>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-navy-900 text-center sm:text-left text-xs text-slate-500">
+                <p>&copy; 2026 UniVote. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.UniVoteAPI) {
+                window.UniVoteAPI.initNavbar('about');
+                const token = window.UniVoteAPI.getToken();
+                const user = window.UniVoteAPI.getStoredUser();
+                const cta = document.getElementById('aboutPrimaryCta');
+                if (token && user && cta) {
+                    const isAdmin = user.role === 'admin';
+                    cta.href = isAdmin ? 'admin.html' : 'dashboard.html';
+                    cta.innerHTML = `<i class="fa-solid ${isAdmin ? 'fa-shield-halved' : 'fa-check-to-slot'}" aria-hidden="true"></i><span>${isAdmin ? 'Go to Admin Panel' : 'Go to Voter Dashboard'}</span>`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
